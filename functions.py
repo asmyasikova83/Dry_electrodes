@@ -651,27 +651,20 @@ def preprocessing(full_path):
     )
     return epochs, events
 
-def randomize_sessions(n_subjects, subject_num, day_num, headsets, recordings_base):
+def randomize_sessions(n_subjects, subject_num, day_num, headsets, recordings_base, seed=None):
     """
     Function that randomizes sessions
     """
+    rng = np.random.default_rng(seed)  # современный генератор с опциональным seed для воспроизводимости
     data = []
+
     for subject in range(n_subjects):
-        # Берём первый и последний элементы для перестановки
-        first_last = [headsets[0], headsets[1]]
-        # Перемешиваем их
-        permuted = np.random.permutation(first_last).tolist()
-        print(permuted)
-        # Формируем итоговый порядок: перемешанный первый, затем 'Wet', затем перемешанный последний
-        # subject_headsets = [permuted[0], 'Wet', permuted[1]]
-        subject_headsets = [permuted[0], permuted[1]]
+        subject_headsets = rng.permutation(headsets).tolist()
+        print(f"S{subject_num + subject:02d}: {subject_headsets}")
 
-        # Для каждой гарнитуры в случайном порядке
         for headset in subject_headsets:
-            # Случайный порядок типов записи для этой гарнитуры
-            recording_order = np.random.permutation(recordings_base).tolist()
+            recording_order = rng.permutation(recordings_base).tolist()
 
-            # Для каждого типа записи в случайном порядке
             for recording in recording_order:
                 data.append({
                     'HeadsetType': headset,

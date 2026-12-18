@@ -1,13 +1,14 @@
 from functions import randomize_sessions
 
 ## Parameters of experiment
-n_subjects = 1
-subject_num = 6
-day_num = 7
+n_subjects = 3
+# name starts with subject_num ie S03
+subject_num = 3
+day_num = 2
 
 # Garnitures
 #headsets = ['ActiveNew', 'PassiveOld', 'Wet']
-headsets = ['ActiveBrush', 'ActiveNanoTubes']
+headsets = ['MCS', 'ActiveFlex', 'ActiveNanoTubes' ]
 
 # Recording types
 recordings_base = ['EyesOpen', 'EyesClosed', 'Bike']
